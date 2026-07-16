@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latintel"
+version = "0.1.0"
+description = "Multi-venue latency intelligence & experiment platform — honest measurement of exchange and client latency with published error budgets."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "duckdb>=1.0",
+    "orjson>=3.10",
+    "msgspec>=0.18",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.32", "plotly>=5.20"]
+dev = ["pytest>=8.0", "matplotlib>=3.8", "seaborn>=0.13"]
+# pyarrow is optional: the store writes Parquet through DuckDB when pyarrow is absent.
+parquet = ["pyarrow>=15.0"]
+
+[project.scripts]
+latintel-collect = "scripts.collect_binance:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
