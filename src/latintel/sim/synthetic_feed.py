@@ -22,15 +22,16 @@ import numpy as np
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "SOLUSDT")
 
 # Regime -> messages/second across all streams of one symbol.
-_REGIME_RATES = {"quiet": 35.0, "busy": 160.0, "volatile": 420.0}
+_REGIME_RATES = {"quiet": 12.0, "busy": 45.0, "volatile": 130.0}
 
 
 def _regime_at(minute: float) -> str:
-    """Diurnal-ish schedule plus one volatility event (minute 90-110)."""
+    """Planted demo schedule: quiet open, busy midday, volatility event
+    at minutes 90-110 (a stand-in for a real market event), quiet close.
+    The analysis must recover these regimes from the data alone."""
     if 90 <= minute < 110:
         return "volatile"
-    h = (minute / 60.0) % 24
-    if 8 <= h < 16:
+    if 50 <= minute < 90:
         return "busy"
     return "quiet"
 
@@ -69,7 +70,7 @@ def generate(
 
         # Exchange-internal handling delay E-T: lognormal, heavier when busy.
         sigma = {"quiet": 0.35, "busy": 0.55, "volatile": 0.8}[regime]
-        median_us = {"quiet": 250.0, "busy": 700.0, "volatile": 2200.0}[regime]
+        median_us = {"quiet": 600.0, "busy": 2000.0, "volatile": 8000.0}[regime]
         e_minus_t_ms = float(rng.lognormal(np.log(median_us), sigma)) / 1000.0
 
         E = int(t_ms)
@@ -86,8 +87,10 @@ def generate(
         else:
             # Documented throttle artifact: depth events align to 100 ms
             # boundaries. A correct analysis must attribute this to the
-            # stream throttle, not to the matching engine.
+            # stream throttle, not to the matching engine. T is recomputed
+            # from the aligned E so E-T stays a clean exchange-internal delay.
             E = int(round(E / 100.0) * 100)
+            T = int(round(E - e_minus_t_ms))
             data = {"e": "depthUpdate", "E": E, "T": T, "s": sym,
                     "U": int(E), "u": int(E) + 1,
                     "b": [[f"{rng.uniform(90, 100):.2f}", "1"]],

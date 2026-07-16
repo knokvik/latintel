@@ -1,0 +1,30 @@
+{
+  "venue": "sim:binance-futures",
+  "region": "replay",
+  "capture_id": "1f2a16ad4d27",
+  "clock_error_bound_ms": 5.0,
+  "clock_source": "fallback-unverified",
+  "frames": 923222,
+  "generator": {
+    "frames": 923222,
+    "by_stream": {
+      "bookTicker": 323870,
+      "depth": 184338,
+      "aggTrade": 415014
+    },
+    "by_regime": {
+      "quiet": 129974,
+      "busy": 324696,
+      "volatile": 468552
+    },
+    "minutes": 120.0,
+    "seed": 7
+  },
+  "throttle_control": {
+    "boundary_ms": 100,
+    "aligned_fraction": 1.0,
+    "is_throttled": true,
+    "interpretation": "100% of event times are multiples of 100 ms \u2014 consistent with the documented stream throttle; periodicity here is a feed artifact and must not be attributed to the matching engine."
+  },
+  "honesty_note": "Simulated feed with known ground truth, replayed through the identical collector code. Demonstrates the pipeline offline; not a venue measurement."
+}

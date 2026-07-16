@@ -6,13 +6,13 @@ __pycache__/
 .pytest_cache/
 
 # Data artifacts — raw captures and derived tables are regenerable and large.
-data/raw/
-data/derived/
-data/*.duckdb
-data/*.duckdb.wal
-
-# Keep the bundled demo dataset and docs figures under version control.
+# Only the small derived demo tables are versioned.
+*.duckdb
+*.duckdb.wal
+data/*
 !data/demo/
+data/demo/*
+!data/demo/derived/
 
 # OS / editor
 .DS_Store

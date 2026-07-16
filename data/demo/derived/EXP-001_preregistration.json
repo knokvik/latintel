@@ -1,0 +1,16 @@
+{
+  "exp_id": "EXP-001",
+  "title": "Parser: stdlib json vs orjson vs msgspec on identical replayed frames",
+  "hypothesis": "orjson parses Binance futures frames >= 2x faster than stdlib json at p50; msgspec (schema-aided) is within 20% of orjson.",
+  "predicted_direction": "orjson < stdlib; msgspec ~= orjson (lower is better)",
+  "min_effect": "500 ns/frame at p50",
+  "planned_n": 20000,
+  "power_note": "n >= 20,000 frames gives order-statistic CI half-widths on p50 parse time far below the 500 ns minimum registered effect (per-frame timing, n^(-1/2) scaling); parse latency is a client-side quantity, so the relevant rate is frames available, not exchange message rate.",
+  "artifact_controls": [
+    "identical recorded input for all arms (replay)",
+    "rotating arm order per frame cancels cache/frequency drift",
+    "timing-call overhead calibrated on an empty loop and reported",
+    "GC disabled during measurement, re-enabled after"
+  ],
+  "created_utc": "2026-07-16T21:30:34Z"
+}
