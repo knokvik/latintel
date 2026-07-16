@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dashboard = ["streamlit>=1.32", "plotly>=5.20"]
+dashboard = ["streamlit>=1.32", "plotly>=5.20", "pyarrow>=15.0"]
 dev = ["pytest>=8.0", "matplotlib>=3.8", "seaborn>=0.13"]
 # pyarrow is optional: the store writes Parquet through DuckDB when pyarrow is absent.
 parquet = ["pyarrow>=15.0"]
