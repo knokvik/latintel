@@ -1,0 +1,86 @@
+# Hypothesis registry — every candidate finding enters as a *hypothesis*
+# paired with an explicit artifact control: the alternative explanation that
+# must be ruled out before the finding is believed. Nothing here is a
+# finding until its controls pass and its statistics survive the block
+# bootstrap / power rules in src/latintel/stats/.
+
+hypotheses:
+
+  - id: H-001
+    status: registered
+    statement: >
+      Exchange-internal delay (E-T) on Binance futures is regime-conditioned:
+      p99 during high-message-rate windows is materially higher than during
+      quiet windows.
+    predicted_direction: higher rate -> higher E-T tail
+    min_effect: 2x p99 ratio between high and low tercile regimes
+    artifact_controls:
+      - regimes are sliced on the measured rate distribution, never on raw
+        time-of-day alone (diurnal confound)
+      - block bootstrap with n^(1/3) block length (autocorrelated series)
+      - effective sample size reported next to every CI
+    demo_result: >
+      CONFIRMED on the simulated feed (planted ground truth recovered:
+      p99 1 ms quiet / 7 ms busy / 47 ms volatile). Awaiting live-venue
+      replication before any venue claim is made.
+
+  - id: H-002
+    status: controlled-artifact
+    statement: >
+      Depth streams show ~100 ms periodic structure.
+    artifact_controls:
+      - DOCUMENTED THROTTLE: @depth@100ms is throttle-batched by design.
+        Periodicity on this stream is the stream's property, not the
+        matching engine's. Detector: analysis/anomalies.py
+        detect_throttle_alignment (fires at >80% boundary alignment).
+      - control for collector event-loop scheduling quantum
+      - control for TCP coalescing / Nagle interactions
+    demo_result: >
+      ARTIFACT CONFIRMED on the simulated feed: 100% of depth event times
+      align to the 100 ms boundary; the finding is attributed to the
+      documented stream throttle, exactly as designed.
+
+  - id: H-003
+    status: registered
+    statement: >
+      orjson parses Binance futures combined-stream frames at least 2x
+      faster than stdlib json at p50; msgspec (schema-aided) is within 20%
+      of orjson.
+    predicted_direction: orjson < stdlib; msgspec ~= orjson
+    min_effect: 500 ns/frame at p50
+    artifact_controls:
+      - identical recorded input for all arms (replay harness)
+      - rotating arm order per frame (cancels cache/frequency drift)
+      - calibrated timer overhead, GC disabled
+      - fixed planned n before outcomes are inspected
+    demo_result: >
+      CONFIRMED (EXP-001): 2.29x speedup, msgspec within 14.3%.
+      See docs/experiment_log/EXP-001-parser-benchmark.md.
+
+  - id: H-004
+    status: registered-track-b
+    statement: >
+      Venue latency differences from a single vantage point are dominated
+      by geography; matched-vantage comparisons (Tokyo for Binance,
+      us-east-1 for Coinbase, London for Kraken) compress apparent
+      differences materially relative to cross-region rows.
+    artifact_controls:
+      - per-region collectors with published clock error budgets
+      - matched collection windows across vantages
+      - Kraken's published connectivity tiers as a validation target
+    note: requires the Track B two-region deployment.
+
+  - id: H-005
+    status: registered-track-b
+    statement: >
+      SO_BUSY_POLL reduces receive-path wakeup latency measurably at our
+      message rates; effect on p99 may be null at low rates — a null is a
+      finding about the operating point and will be reported with its CI.
+    artifact_controls:
+      - pcap-replay driver (deterministic input)
+      - busy-poll trades CPU for wakeup latency: report CPU cost alongside
+      - compare against published reference points (Cloudflare ~7 us min-latency)
+    framing: >
+      syscall/wakeup-overhead study. io_uring is NOT kernel bypass; true
+      bypass (ef_vi/Onload/DPDK) is unavailable on cloud VMs and unnecessary
+      at ms-scale exchange distances.
