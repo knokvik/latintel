@@ -1,5 +1,9 @@
-# **Latency Intelligence Platform**
 
+<div align="center">
+  
+# **Latintel**
+
+</div>
 <div align="center">
 
 **Honest measurement of crypto-venue latency** — two clock domains, per-record error budgets, pre-registered experiments, and block-bootstrap statistics.
@@ -12,6 +16,11 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/figures/graph_monte_carlo.png" width="100%" alt="E−T time series white theme" />
+</p>
+
+
 ---
 
 ## **Abstract**
@@ -19,6 +28,11 @@
 > **Question:** When an exchange's gateway is busy, where does the delay actually accumulate — and can a client-side change reduce what I experience?
 
 This platform measures exchange latency *honestly*: every record carries timestamps from both clock domains (the exchange's and ours) plus the measured error bound of our clock at collection time. Three latency modalities — and only three — are ever reported:
+
+<p align="center">
+  <img src="docs/figures/fig2_regimes.png" width="100%" alt="E−T time series white theme" />
+</p>
+
 
 | Modality | Definition | Clock-error immune? | Answers |
 |---|---|---|---|
