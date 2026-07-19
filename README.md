@@ -53,34 +53,7 @@ The graphs below are produced by running the full pipeline on a **bundled simula
 Per-minute E−T quantiles step cleanly with the message-rate regime — p99 of **1 ms quiet / 7 ms busy / 47 ms volatile**. Regime bands, block-bootstrap CIs, and the 100 ms throttle artifact are all detected automatically.
 
 <p align="center">
-  <img src="docs/figures/graph_timeseries_light.png" width="90%" alt="E−T time series white theme" />
-</p>
-
-### Latency Quantile Surface
-
-The 3D surface shows how E−T varies jointly across time and quantile level — higher quantiles amplify the regime structure.
-
-<p align="center">
-  <img src="docs/figures/graph_surface_3d_light.png" width="70%" alt="3D latency quantile surface white theme" />
-</p>
-
-### Block-Bootstrap Latency Simulations
-
-Monte Carlo paths from a geometric Brownian motion fitted to the measured latency distribution. The bold green median and shaded 90% interval show the range of plausible outcomes under autocorrelation.
-
-<p align="center">
-  <img src="docs/figures/graph_monte_carlo_light.png" width="70%" alt="Monte Carlo bootstrap paths white theme" />
-</p>
-
-### All Findings at a Glance
-
-<p align="center">
-  <img src="docs/figures/graph_timeseries_light.png" width="48%" alt="E−T time series" />
-  <img src="docs/figures/graph_surface_3d_light.png" width="48%" alt="3D surface" />
-</p>
-<p align="center">
-  <img src="docs/figures/graph_monte_carlo_light.png" width="48%" alt="Monte Carlo paths" />
-  <img src="docs/figures/fig4_exp001.png" width="48%" alt="EXP-001 report card" />
+  <img src="docs/figures/graph_surface_3d.png" width="80%" alt="E−T time series white theme" />
 </p>
 
 | Finding | Result |
