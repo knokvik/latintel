@@ -16,8 +16,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(sys.executable).parent.parent.parent))
 
-from daimon_runtime import setup_plot  # noqa: E402
-
 import duckdb  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -25,7 +23,6 @@ import pandas as pd  # noqa: E402
 import seaborn as sns  # noqa: E402
 
 sns.set_theme(style="whitegrid", context="talk")
-setup_plot()
 
 from latintel.stats.power import LognormalModel, asymptotic_ci_halfwidth  # noqa: E402
 

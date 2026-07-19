@@ -6,75 +6,75 @@
   "metrics": {
     "stdlib": {
       "p50_ns": [
-        2667.0,
-        2667.0,
-        2667.0
+        3292.0,
+        3292.0,
+        3292.0
       ],
       "p99_ns": [
-        4625.0,
-        4251.0,
-        5250.0
+        4084.0,
+        4083.0,
+        4084.0
       ],
-      "mean_ns": 2899.5
+      "mean_ns": 3379.5
     },
     "orjson": {
       "p50_ns": [
-        1167.0,
-        1167.0,
-        1167.0
+        1333.0,
+        1333.0,
+        1333.0
       ],
       "p99_ns": [
-        1959.0,
-        1876.0,
-        2125.0
+        1834.0,
+        1833.0,
+        1834.0
       ],
-      "mean_ns": 1291.0
+      "mean_ns": 1387.0
     },
     "msgspec": {
       "p50_ns": [
-        1000.0,
-        1000.0,
-        1001.0
+        1084.0,
+        1084.0,
+        1084.0
       ],
       "p99_ns": [
-        1667.0,
         1625.0,
-        1750.0
+        1625.0,
+        1625.0
       ],
-      "mean_ns": 1140.9
+      "mean_ns": 1159.7
     }
   },
   "effects": {
     "orjson_minus_stdlib": {
       "p50_diff_ns": [
-        -1500.0,
-        -1500.0,
-        -1500.0
+        -1959.0,
+        -1959.0,
+        -1958.0
       ],
       "p99_diff_ns": [
-        -2666.0,
-        -3583.0,
-        -1936.5
+        -2250.0,
+        -2251.0,
+        -2249.0
       ]
     },
     "msgspec_minus_orjson": {
       "p50_diff_ns": [
-        -167.0,
-        -167.0,
-        -166.0
+        -249.0,
+        -250.0,
+        -249.0
       ],
       "p99_diff_ns": [
-        -292.0,
-        -583.0,
-        -42.5
+        -209.0,
+        -209.0,
+        -208.0
       ]
     }
   },
-  "verdict": "confirmed: orjson p50 speedup vs stdlib = 2.29x (registered >= 2x); msgspec within 14.3% of orjson at p50 (registered <= 20%).",
+  "verdict": "confirmed: orjson p50 speedup vs stdlib = 2.47x (registered >= 2x); msgspec within 18.7% of orjson at p50 (registered <= 20%).",
   "notes": [
     "timer overhead calibrated at 83 ns; all reported times are overhead-corrected",
     "dataset: replayed raw frames (identical input across arms)",
     "null results would be reported with their CIs; see harness.py"
   ],
-  "finished_utc": "2026-07-16T21:30:40Z"
+  "finished_utc": "2026-07-18T04:11:53Z"
 }
